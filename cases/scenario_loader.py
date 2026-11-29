@@ -22,6 +22,8 @@ class ScenarioLoader:
 
     def build_graph_model(self) -> SpatialGraphModel:
         topology = self.data.get("topology", self.data)
+        metadata = self.get_metadata()
+        is_directed = topology.get("directed", metadata.get("directed",True))
         model = SpatialGraphModel()
 
         for node in topology.get("nodes", []):
@@ -32,9 +34,12 @@ class ScenarioLoader:
             )
 
         for edge in topology.get("edges", []):
+            u, v, w = edge["from"], edge["to"], edge["weight"]
             model.add_weighted_edge(
                 u=edge["from"], v=edge["to"], weight=edge["weight"]
             )
+            if not is_directed and not edge.get("one_way",False):
+                model.add_weighted_edge(u=v, v=u, weight=w)
 
         return model
 

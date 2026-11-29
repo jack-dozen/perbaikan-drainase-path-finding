@@ -100,11 +100,15 @@ def visualizer():
 
 @app.get("/api/graph")
 def get_graph():
+    metadata = SCENARIO_DATA.get("metadata", {})
     plan = SCENARIO_DATA["execution_plan"]
     return {
-        "case_id": SCENARIO_DATA["case_id"],
-        "title": SCENARIO_DATA["title"],
-        "description": SCENARIO_DATA["description"],
+        "case_id": metadata.get("case_id", SCENARIO_DATA.get("case_id")),
+        "title": metadata.get("title", SCENARIO_DATA.get("title")),
+        "description": metadata.get(
+            "description", SCENARIO_DATA.get("description")
+        ),
+        "directed": metadata.get("directed", True),
         "start_node": plan["start_node"],
         "goal_node": plan["goal_node"],
         "nodes": SCENARIO_DATA["nodes"],
@@ -139,13 +143,16 @@ def calculate_route(request: RouteRequest):
     initial_path, initial_cost = solver.run(request.start_node, request.goal_node)
     edges = _edge_index()
     updates = []
+    directed = SCENARIO_DATA["metadata"].get("directed", True)
 
     for change in request.road_changes:
         edge_key = change.edge
+        if edge_key not in edges and not directed:
+            edge_key = (edge_key[1], edge_key[0])
         if edge_key not in edges:
             raise HTTPException(
                 status_code=422,
-                detail=f"Unknown directed edge: {list(edge_key)}",
+                detail=f"Unknown edge: {list(edge_key)}",
             )
 
         edge = edges[edge_key]

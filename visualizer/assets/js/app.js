@@ -117,7 +117,7 @@ function buildGraph() {
           "curve-style": "bezier",
           "line-color": "#9aa9b8",
           "target-arrow-color": "#9aa9b8",
-          "target-arrow-shape": "triangle",
+          "target-arrow-shape": graphData.directed ? "triangle" : "none",
           "arrow-scale": 0.7,
           width: 1.5,
           "font-size": 7,

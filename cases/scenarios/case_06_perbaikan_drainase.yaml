@@ -1,8 +1,10 @@
-case_id: "case_06_perbaikan_drainase"
-title: "Perbaikan Drainase Kota Cimahi"
-description: "Optimasi rute tercepat pada jaringan jalan Kota Cimahi dengan bobot waktu tempuh dinamis (TomTom Index & multiplier kondisi jalan) akibat galian perbaikan drainase."
+
 
 metadata:
+  case_id: "case_06_perbaikan_drainase"
+  title: "Perbaikan Drainase Kota Cimahi"
+  directed: false
+  description: "Optimasi rute tercepat pada jaringan jalan Kota Cimahi dengan bobot waktu tempuh dinamis (TomTom Index & multiplier kondisi jalan) akibat galian perbaikan drainase."
   avg_travel_time:
     source: "Bandung TomTom Index (morning rush hour 07.00-08.00)"
     base_time_10km_sec: 1949.0
@@ -409,6 +411,6 @@ execution_plan:
   events:
     - step: 1
       type: "DYNAMIC_EDGE_WEIGHT"
-      target_edge: [5, 9] # bunderan pemkot -> pertigaan cihanjuang-nur (Garis 18)
+      target_edge: [5, 9]
       new_weight: 999999.0
-      description: "Galian gorong-gorong perbaikan drainase menutup ruas bunderan pemkot menuju pertigaan cihanjuang-nur (Garis 18)."
+      description: "Galian gorong-gorong perbaikan drainase menutup ruas antara bunderan pemkot dan pertigaan cihanjuang-nur (Garis 18)."

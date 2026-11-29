@@ -23,12 +23,14 @@ def test_get_case06_graph():
     assert response.status_code == 200
     data = response.json()
     assert data["case_id"] == "case_06_perbaikan_drainase"
+    assert data["directed"] is False
     assert len(data["nodes"]) == 20
     assert any(edge["edge_id"] == "Garis 18" for edge in data["edges"])
     assert data["multipliers"]["traffic"]["Impassable"] == 999999.0
 
 
-def test_post_route_recalculates_after_closing_case06_road():
+@pytest.mark.parametrize("edge", [(5, 9), (9, 5)])
+def test_post_route_recalculates_after_closing_case06_road(edge):
     response = request(
         "POST",
         "/api/route",
@@ -36,7 +38,7 @@ def test_post_route_recalculates_after_closing_case06_road():
             "start_node": 0,
             "goal_node": 16,
             "road_changes": [
-                {"edge": [5, 9], "traffic": "Impassable"},
+                {"edge": list(edge), "traffic": "Impassable"},
             ],
         },
     )
@@ -44,9 +46,9 @@ def test_post_route_recalculates_after_closing_case06_road():
     assert response.status_code == 200
     data = response.json()
     assert data["initial_path"] == [0, 3, 4, 5, 9, 13, 19, 14, 15, 16]
-    assert data["path"] == [0, 3, 6, 8, 18, 10, 11, 16]
+    assert data["path"] == [0, 3, 4, 5, 17, 18, 10, 11, 16]
     assert data["initial_time_minutes"] == pytest.approx(14.659008)
-    assert data["total_time_minutes"] == pytest.approx(17.831888)
+    assert data["total_time_minutes"] == pytest.approx(15.888345)
     assert data["updated_edges"][0]["new_weight"] == 999999.0
     assert any(
         "bunderan pemkot" in item["action_narrative"]

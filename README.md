@@ -288,7 +288,8 @@ python -m uvicorn api.main:app --reload
 Open `http://127.0.0.1:8000/` for the interactive graph, or
 `http://127.0.0.1:8000/docs` for the API documentation.
 
-- `GET /api/graph` returns Case 06 nodes, roads, and condition multipliers.
+- `GET /api/graph` returns Case 06 nodes, roads, condition multipliers, and a
+  `directed` flag (`false` for this bidirectional road network).
 - `POST /api/route` accepts `start_node`, `goal_node`, and `road_changes`.
   Each road change uses an `edge` pair and optional `traffic`, `road_type`,
   or `road_condition` values from the scenario.
