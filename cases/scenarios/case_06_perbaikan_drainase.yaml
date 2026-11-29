@@ -1,8 +1,9 @@
-case_id: "case_06_perbaikan_drainase"
-title: "Perbaikan Drainase Kota Cimahi"
-description: "Optimasi rute tercepat pada jaringan jalan Kota Cimahi dengan bobot waktu tempuh dinamis (TomTom Index & multiplier kondisi jalan) akibat galian perbaikan drainase."
+
 
 metadata:
+  case_id: "case_06_perbaikan_drainase"
+  title: "Perbaikan Drainase Kota Cimahi"
+  description: "Optimasi rute tercepat pada jaringan jalan Kota Cimahi dengan bobot waktu tempuh dinamis (TomTom Index & multiplier kondisi jalan) akibat galian perbaikan drainase."
   avg_travel_time:
     source: "Bandung TomTom Index (morning rush hour 07.00-08.00)"
     base_time_10km_sec: 1949.0

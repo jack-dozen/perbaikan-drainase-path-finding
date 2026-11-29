@@ -16,6 +16,7 @@ class LPAStar(BaseGraphAlgorithm):
 
     def __init__(self, graph_model: Any):
         super().__init__(graph_model)
+        self.graph_model = graph_model
         self.g: Dict[Any, float] = {}
         self.rhs: Dict[Any, float] = {}
         self.U: List[Tuple[Tuple[float, float], Any]] = []
@@ -107,10 +108,12 @@ class LPAStar(BaseGraphAlgorithm):
         self._insert_or_update_queue(start_node, self._calculate_key(start_node))
 
         self.log_step(
-            action="INITIALIZE",
-            node=start_node,
-            g=self.g[start_node],
-            rhs=self.rhs[start_node],
+            "INITIALIZE",
+            {
+                "node": start_node,
+                "g": self.g[start_node],
+                "rhs": self.rhs[start_node],
+            },
         )
 
     def _get_edge_cost(self, u: Any, v: Any) -> float:
@@ -150,10 +153,12 @@ class LPAStar(BaseGraphAlgorithm):
                 break
 
             self.log_step(
-                action="EVALUATE",
-                node=u,
-                g=self.g[u],
-                rhs=self.rhs[u],
+                "EVALUATE",
+                {
+                    "node": u,
+                    "g": self.g[u],
+                    "rhs": self.rhs[u],
+                },
             )
 
             if self.g[u] > self.rhs[u]:
@@ -210,9 +215,11 @@ class LPAStar(BaseGraphAlgorithm):
         path, cost = self._reconstruct_path()
 
         self.log_step(
-            action="PATH_FOUND",
-            path=path,
-            total_cost=cost,
+            "PATH_FOUND",
+            {
+                "path": path,
+                "total_cost": cost,
+            },
         )
         return path, cost
 
@@ -234,10 +241,12 @@ class LPAStar(BaseGraphAlgorithm):
             nx_graph[u][v]["weight"] = new_weight
 
         self.log_step(
-            action="UPDATE_WEIGHT",
-            edge=[u, v],
-            old_weight=old_weight,
-            new_weight=new_weight,
+            "UPDATE_WEIGHT",
+            {
+                "edge": [u, v],
+                "old_weight": old_weight,
+                "new_weight": new_weight,
+            },
         )
 
         # LPA* HANYA memperbarui simpul tujuan sisi yang berubah (inkremental)
@@ -249,17 +258,21 @@ class LPAStar(BaseGraphAlgorithm):
             self._update_vertex(u)
 
         self.log_step(
-            action="RECALCULATE",
-            affected_nodes=[u, v],
+            "RECALCULATE",
+            {
+                "affected_nodes": [u, v],
+            },
         )
 
         self._compute_shortest_path()
         path, cost = self._reconstruct_path()
 
         self.log_step(
-            action="PATH_FOUND",
-            path=path,
-            total_cost=cost,
+            "PATH_FOUND",
+            {
+                "path": path,
+                "total_cost": cost,
+            },
         )
         return path, cost
 
