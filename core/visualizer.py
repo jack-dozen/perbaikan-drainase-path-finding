@@ -19,7 +19,6 @@ class SimpleGraphVisualizer:
         Mempertahankan bentuk koordinat asli peta Cimahi, namun mendorong
         simpul-simpul yang jaraknya terlalu rapat agar lingkaran tidak menumpuk.
         """
-        # Normalisasi ke rentang [0, 1] berdasarkan rasio aspek asli
         xs = [p[0] for p in raw_pos.values()]
         ys = [p[1] for p in raw_pos.values()]
         min_x, max_x = min(xs), max(xs)
@@ -31,7 +30,6 @@ class SimpleGraphVisualizer:
             for node, coord in raw_pos.items()
         }
 
-        # Dorong pasangan simpul yang berjarak kurang dari min_dist (misal 0.085)
         nodes = list(pos.keys())
         min_dist = 0.085
         for _ in range(80):
@@ -91,7 +89,7 @@ class SimpleGraphVisualizer:
             linewidths=1.3,
         )
 
-        # Hanya tampilkan ID angka di dalam simpul agar tidak ada teks bertumpuk
+        # Tampilkan ID angka di dalam simpul
         id_labels = {node: str(node) for node in self.graph.nodes()}
         nx.draw_networkx_labels(
             self.graph,
@@ -103,38 +101,84 @@ class SimpleGraphVisualizer:
             font_color="#0f172a",
         )
 
-        # 2. Gambar Semua Edge
+        # Cek apakah graf memiliki pasangan sisi bolak-balik (undirected)
+        all_edges = list(self.graph.edges())
+        is_bidirectional = all(
+            self.graph.has_edge(v, u) for u, v in all_edges
+        )
+
+        if is_bidirectional:
+            base_edges = [(u, v) for u, v in all_edges if u < v]
+            rad = 0.0
+        else:
+            base_edges = all_edges
+            rad = 0.07
+
+        # Pisahkan sisi normal dan sisi impassable (weight >= 999999.0)
+        raw_weights = nx.get_edge_attributes(self.graph, "weight")
+        impassable_edges = [
+            e for e in base_edges if raw_weights.get(e, 0.0) >= 999999.0
+        ]
+        normal_edges = [
+            e for e in base_edges if raw_weights.get(e, 0.0) < 999999.0
+        ]
+
+        # 2a. Gambar Sisi Normal (Abu-abu)
         nx.draw_networkx_edges(
             self.graph,
             self.pos,
             ax=ax_graph,
-            edgelist=self.graph.edges(),
+            edgelist=normal_edges,
             edge_color="#94a3b8",
-            width=1.1,
-            arrows=True,
+            width=1.2,
+            arrows=not is_bidirectional,
             arrowsize=13,
             node_size=420,
-            connectionstyle="arc3,rad=0.07",
+            connectionstyle=f"arc3,rad={rad}",
         )
 
-        # Label Bobot Edge (2 desimal, simbol ∞ untuk jalan tertutup)
-        raw_weights = nx.get_edge_attributes(self.graph, "weight")
+        # 2b. Gambar Semua Sisi Impassable (Merah Putus-Putus)
+        if impassable_edges:
+            nx.draw_networkx_edges(
+                self.graph,
+                self.pos,
+                ax=ax_graph,
+                edgelist=impassable_edges,
+                edge_color="#ef4444",
+                style="dashed",
+                width=2.2,
+                arrows=not is_bidirectional,
+                arrowsize=15,
+                node_size=420,
+                connectionstyle=f"arc3,rad={rad}",
+            )
+
+        # Label Bobot Edge (selalu tampil di lapisan paling atas / zorder=5)
         edge_labels = {
-            edge: ("∞" if w >= 999999.0 else f"{w:.2f}")
-            for edge, w in raw_weights.items()
+            edge: ("∞" if raw_weights[edge] >= 999999.0 else f"{raw_weights[edge]:.2f}")
+            for edge in base_edges
         }
-        nx.draw_networkx_edge_labels(
+        text_items = nx.draw_networkx_edge_labels(
             self.graph,
             self.pos,
             ax=ax_graph,
             edge_labels=edge_labels,
             font_size=7,
-            font_color="#334155",
+            font_weight="bold",
+            font_color="#1e293b",
             rotate=False,
-            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.8),
+            bbox=dict(
+                boxstyle="round,pad=0.16",
+                fc="white",
+                ec="#cbd5e1",
+                lw=0.6,
+                alpha=0.95,
+            ),
         )
+        for text in text_items.values():
+            text.set_zorder(5)
 
-        # 3. Highlight Edge Galian Drainase (Merah Tebal)
+        # 3. Highlight Edge Galian Drainase / Event Aktif (Merah Solid Tebal)
         if highlighted_edge:
             nx.draw_networkx_edges(
                 self.graph,
@@ -142,11 +186,11 @@ class SimpleGraphVisualizer:
                 ax=ax_graph,
                 edgelist=[highlighted_edge],
                 edge_color="#dc2626",
-                width=3.2,
+                width=3.4,
                 arrows=True,
                 arrowsize=18,
                 node_size=420,
-                connectionstyle="arc3,rad=0.07",
+                connectionstyle=f"arc3,rad={rad}",
             )
 
         # 4. Highlight Rute Aktif (Hijau Tebal)
@@ -162,7 +206,7 @@ class SimpleGraphVisualizer:
                 arrows=True,
                 arrowsize=18,
                 node_size=420,
-                connectionstyle="arc3,rad=0.07",
+                connectionstyle=f"arc3,rad={rad}",
             )
 
         ax_graph.margins(0.1)
@@ -176,11 +220,12 @@ class SimpleGraphVisualizer:
             marker = " *" if node in active_set else ""
             legend_lines.append(f"[{node:>2}] {label}{marker}")
 
-        legend_lines.append("\nWARNA SIMPUL:")
-        legend_lines.append("• Hijau  : Start Node")
-        legend_lines.append("• Oranye : Goal Node")
-        legend_lines.append("• Biru   : Rute Terpilih (*)")
-        legend_lines.append("• Merah  : Ruas Terdampak")
+        legend_lines.append("\nWARNA SIMPUL & SISI:")
+        legend_lines.append("• Hijau    : Start Node & Rute")
+        legend_lines.append("• Oranye   : Goal Node")
+        legend_lines.append("• Biru     : Simpul Terpilih (*)")
+        legend_lines.append("• Merah -- : Jalan Impassable (∞)")
+        legend_lines.append("• Merah ── : Ruas Event Aktif")
 
         ax_legend.text(
             0.0,

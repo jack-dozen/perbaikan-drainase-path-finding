@@ -2,6 +2,7 @@
   "metadata": {
     "case_id": "case_06_perbaikan_drainase",
     "title": "Perbaikan Drainase Kota Cimahi",
+    "directed": false,
     "description": "Optimasi rute tercepat pada jaringan jalan Kota Cimahi dengan bobot waktu tempuh dinamis (TomTom Index & multiplier kondisi jalan) akibat galian perbaikan drainase.",
     "avg_travel_time": {
       "source": "Bandung TomTom Index (morning rush hour 07.00-08.00)",
@@ -34,7 +35,7 @@
     },
     "algorithm": "LPAStar"
   },
-  "total_steps": 39,
+  "total_steps": 22,
   "initial_topology": {
     "nodes": [
       {
@@ -211,6 +212,11 @@
       },
       {
         "from": 1,
+        "to": 0,
+        "weight": 2.721194
+      },
+      {
+        "from": 1,
         "to": 2,
         "weight": 0.89693
       },
@@ -221,8 +227,18 @@
       },
       {
         "from": 2,
+        "to": 1,
+        "weight": 0.89693
+      },
+      {
+        "from": 2,
         "to": 5,
         "weight": 999999.0
+      },
+      {
+        "from": 3,
+        "to": 0,
+        "weight": 2.816305
       },
       {
         "from": 3,
@@ -241,13 +257,48 @@
       },
       {
         "from": 4,
+        "to": 1,
+        "weight": 2.346921
+      },
+      {
+        "from": 4,
+        "to": 3,
+        "weight": 1.453954
+      },
+      {
+        "from": 4,
         "to": 5,
         "weight": 0.450219
       },
       {
         "from": 5,
-        "to": 9,
+        "to": 3,
+        "weight": 3.33279
+      },
+      {
+        "from": 5,
+        "to": 4,
+        "weight": 0.450219
+      },
+      {
+        "from": 5,
+        "to": 2,
         "weight": 999999.0
+      },
+      {
+        "from": 5,
+        "to": 17,
+        "weight": 0.3898
+      },
+      {
+        "from": 5,
+        "to": 9,
+        "weight": 1.742244
+      },
+      {
+        "from": 6,
+        "to": 3,
+        "weight": 1.101185
       },
       {
         "from": 6,
@@ -266,7 +317,22 @@
       },
       {
         "from": 7,
+        "to": 6,
+        "weight": 1.407178
+      },
+      {
+        "from": 7,
         "to": 8,
+        "weight": 1.962253
+      },
+      {
+        "from": 8,
+        "to": 6,
+        "weight": 2.74809
+      },
+      {
+        "from": 8,
+        "to": 7,
         "weight": 1.962253
       },
       {
@@ -281,6 +347,11 @@
       },
       {
         "from": 9,
+        "to": 5,
+        "weight": 1.742244
+      },
+      {
+        "from": 9,
         "to": 10,
         "weight": 1.352996
       },
@@ -291,7 +362,22 @@
       },
       {
         "from": 10,
+        "to": 18,
+        "weight": 1.414974
+      },
+      {
+        "from": 10,
+        "to": 9,
+        "weight": 1.352996
+      },
+      {
+        "from": 10,
         "to": 11,
+        "weight": 1.744452
+      },
+      {
+        "from": 11,
+        "to": 10,
         "weight": 1.744452
       },
       {
@@ -306,6 +392,21 @@
       },
       {
         "from": 12,
+        "to": 8,
+        "weight": 10.337496
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "weight": 3.063243
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "weight": 4.522654
+      },
+      {
+        "from": 12,
         "to": 14,
         "weight": 2.097904
       },
@@ -313,6 +414,11 @@
         "from": 12,
         "to": 15,
         "weight": 1.857709
+      },
+      {
+        "from": 13,
+        "to": 9,
+        "weight": 2.36901
       },
       {
         "from": 13,
@@ -326,7 +432,27 @@
       },
       {
         "from": 14,
+        "to": 19,
+        "weight": 2.097904
+      },
+      {
+        "from": 14,
+        "to": 12,
+        "weight": 2.097904
+      },
+      {
+        "from": 14,
         "to": 15,
+        "weight": 0.313399
+      },
+      {
+        "from": 15,
+        "to": 12,
+        "weight": 1.857709
+      },
+      {
+        "from": 15,
+        "to": 14,
         "weight": 0.313399
       },
       {
@@ -335,9 +461,34 @@
         "weight": 2.821528
       },
       {
+        "from": 16,
+        "to": 11,
+        "weight": 6.612957
+      },
+      {
+        "from": 16,
+        "to": 15,
+        "weight": 2.821528
+      },
+      {
+        "from": 17,
+        "to": 6,
+        "weight": 3.245085
+      },
+      {
         "from": 17,
         "to": 5,
         "weight": 0.3898
+      },
+      {
+        "from": 17,
+        "to": 18,
+        "weight": 1.005684
+      },
+      {
+        "from": 18,
+        "to": 8,
+        "weight": 1.393925
       },
       {
         "from": 18,
@@ -348,6 +499,11 @@
         "from": 18,
         "to": 10,
         "weight": 1.414974
+      },
+      {
+        "from": 19,
+        "to": 13,
+        "weight": 0.594445
       },
       {
         "from": 19,
@@ -424,13 +580,31 @@
       "step": 8,
       "event_type": "EVALUATE",
       "mutations": {
+        "node": 17,
+        "g": "inf",
+        "rhs": 5.110277999999999
+      }
+    },
+    {
+      "step": 9,
+      "event_type": "EVALUATE",
+      "mutations": {
         "node": 6,
         "g": "inf",
         "rhs": 3.91749
       }
     },
     {
-      "step": 9,
+      "step": 10,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 18,
+        "g": "inf",
+        "rhs": 6.115962
+      }
+    },
+    {
+      "step": 11,
       "event_type": "EVALUATE",
       "mutations": {
         "node": 9,
@@ -439,16 +613,16 @@
       }
     },
     {
-      "step": 10,
+      "step": 12,
       "event_type": "EVALUATE",
       "mutations": {
         "node": 10,
         "g": "inf",
-        "rhs": 7.8157179999999995
+        "rhs": 7.530936
       }
     },
     {
-      "step": 11,
+      "step": 13,
       "event_type": "EVALUATE",
       "mutations": {
         "node": 8,
@@ -457,7 +631,7 @@
       }
     },
     {
-      "step": 12,
+      "step": 14,
       "event_type": "EVALUATE",
       "mutations": {
         "node": 7,
@@ -466,39 +640,21 @@
       }
     },
     {
-      "step": 13,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 17,
-        "g": "inf",
-        "rhs": 7.162575
-      }
-    },
-    {
-      "step": 14,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 18,
-        "g": "inf",
-        "rhs": 8.059505
-      }
-    },
-    {
       "step": 15,
       "event_type": "EVALUATE",
       "mutations": {
-        "node": 13,
+        "node": 11,
         "g": "inf",
-        "rhs": 8.831731999999999
+        "rhs": 9.275388
       }
     },
     {
       "step": 16,
       "event_type": "EVALUATE",
       "mutations": {
-        "node": 11,
+        "node": 13,
         "g": "inf",
-        "rhs": 9.56017
+        "rhs": 8.831731999999999
       }
     },
     {
@@ -534,7 +690,7 @@
       "mutations": {
         "node": 12,
         "g": "inf",
-        "rhs": 12.623413
+        "rhs": 12.338631
       }
     },
     {
@@ -563,171 +719,6 @@
           16
         ],
         "total_cost": 14.659008
-      }
-    },
-    {
-      "step": 23,
-      "event_type": "UPDATE_WEIGHT",
-      "mutations": {
-        "edge": [
-          5,
-          9
-        ],
-        "old_weight": 1.742244,
-        "new_weight": 999999.0
-      }
-    },
-    {
-      "step": 24,
-      "event_type": "RECALCULATE",
-      "mutations": {
-        "affected_nodes": [
-          5,
-          9
-        ]
-      }
-    },
-    {
-      "step": 25,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 9,
-        "g": 6.462721999999999,
-        "rhs": 1000003.720478
-      }
-    },
-    {
-      "step": 26,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 10,
-        "g": 7.8157179999999995,
-        "rhs": 9.474478999999999
-      }
-    },
-    {
-      "step": 27,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 13,
-        "g": 8.831731999999999,
-        "rhs": "inf"
-      }
-    },
-    {
-      "step": 28,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 11,
-        "g": 9.56017,
-        "rhs": "inf"
-      }
-    },
-    {
-      "step": 29,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 10,
-        "g": "inf",
-        "rhs": 9.474478999999999
-      }
-    },
-    {
-      "step": 30,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 19,
-        "g": 9.426177,
-        "rhs": "inf"
-      }
-    },
-    {
-      "step": 31,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 14,
-        "g": 11.524080999999999,
-        "rhs": 14.721316999999999
-      }
-    },
-    {
-      "step": 32,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 15,
-        "g": 11.83748,
-        "rhs": 14.481122
-      }
-    },
-    {
-      "step": 33,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 11,
-        "g": "inf",
-        "rhs": 11.218930999999998
-      }
-    },
-    {
-      "step": 34,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 12,
-        "g": 12.623413,
-        "rhs": 14.282173999999998
-      }
-    },
-    {
-      "step": 35,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 16,
-        "g": 14.659008,
-        "rhs": 17.831888
-      }
-    },
-    {
-      "step": 36,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 12,
-        "g": "inf",
-        "rhs": 14.282173999999998
-      }
-    },
-    {
-      "step": 37,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 15,
-        "g": "inf",
-        "rhs": 16.139882999999998
-      }
-    },
-    {
-      "step": 38,
-      "event_type": "EVALUATE",
-      "mutations": {
-        "node": 16,
-        "g": "inf",
-        "rhs": 17.831888
-      }
-    },
-    {
-      "step": 39,
-      "event_type": "PATH_FOUND",
-      "mutations": {
-        "path": [
-          0,
-          3,
-          6,
-          8,
-          18,
-          10,
-          11,
-          16
-        ],
-        "total_cost": 17.831888
       }
     }
   ]
