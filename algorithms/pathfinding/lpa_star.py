@@ -53,8 +53,8 @@ class LPAStar(BaseGraphAlgorithm):
         )
         distance_m = 2 * 6371000.0 * math.asin(math.sqrt(a))
 
-        # Kecepatan tercepat mungkin: base_pace (0.1949 s/m) * Fast (0.6) * Besar (1.0) * Baik (1.0)
-        min_time_minutes = (distance_m * 0.1949 * 0.6) / 60.0
+        # Kecepatan tercepat mungkin: base_pace (0.1949 s/m) * Fast (0.54) * Besar (1.0) * Baik (1.0)
+        min_time_minutes = (distance_m * 0.1949 * 0.54) / 60.0
         return min_time_minutes
 
     # ---------------------------------------------------------
