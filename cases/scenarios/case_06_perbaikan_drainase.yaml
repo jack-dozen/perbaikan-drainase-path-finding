@@ -1,56 +1,414 @@
 case_id: "case_06_perbaikan_drainase"
-title: "Evakuasi Darurat: Pembongkaran Jalan Akibat Perbaikan Drainase"
-description: "Skenario evakuasi N=5 berbasis Pathfinding. Pembongkaran badan jalan untuk perbaikan drainase di Koridor Tengah (Edge 1 -> 3) meningkatkan bobot waktu tempuh secara drastis, memaksa evaluasi rute terpendek baru."
+title: "Perbaikan Drainase Kota Cimahi"
+description: "Optimasi rute tercepat pada jaringan jalan Kota Cimahi dengan bobot waktu tempuh dinamis (TomTom Index & multiplier kondisi jalan) akibat galian perbaikan drainase."
+
+metadata:
+  avg_travel_time:
+    source: "Bandung TomTom Index (morning rush hour 07.00-08.00)"
+    base_time_10km_sec: 1949.0
+    base_time_1km_sec: 194.9
+    base_pace_sec_per_meter: 0.1949
+    normal_speed_1km_minute: 1.198635
+  multipliers:
+    traffic:
+      Fast: 0.6
+      Moderate: 0.85
+      Heavy: 1.25
+      Slow: 1.7
+      Impassable: 999999.0
+    road_type:
+      Besar: 1.0
+      Sedang: 1.2
+      Kecil: 1.5
+      Gang: 2.0
+      Impassable: 999999.0
+    road_condition:
+      Baik: 1.0
+      Sedang: 1.3
+      Buruk: 1.8
+      Impassable: 999999.0
 
 nodes:
   - id: 0
-    label: "Kompleks Ruko Sektor 1 (Start)"
-    pos: [0.0, 0.0]
+    label: "rumah mail"
+    pos: [107.544495, -6.8723526]
   - id: 1
-    label: "Koridor Tengah Utama"
-    pos: [5.0, 3.0]
+    label: "pertigaan gang awi"
+    pos: [107.5502228, -6.8711984]
   - id: 2
-    label: "Gang Pemukiman Selatan"
-    pos: [5.0, -3.0]
+    label: "pertigaan pemkot-ciawitali"
+    pos: [107.5516116, -6.8689509]
   - id: 3
-    label: "Persimpangan Pasang Bundaran"
-    pos: [10.0, 0.0]
+    label: "pertigaan nasional-cihanjuang"
+    pos: [107.5493908, -6.878086]
   - id: 4
-    label: "Area Evakuasi Lapangan Sepak Bola (Goal)"
-    pos: [15.0, 0.0]
+    label: "tembusan gang awi"
+    pos: [107.5530118, -6.8724838]
+  - id: 5
+    label: "bunderan pemkot"
+    pos: [107.5549347, -6.8728435]
+  - id: 6
+    label: "pertigaan cibabat-sentral"
+    pos: [107.5520386, -6.8824397]
+  - id: 7
+    label: "pertigaan nasional-pesantren"
+    pos: [107.555457, -6.8879766]
+  - id: 8
+    label: "pertigaan sentral-pesantren"
+    pos: [107.5582446, -6.8810396]
+  - id: 9
+    label: "pertigaan cihanjuang-nur"
+    pos: [107.5587334, -6.8693809]
+  - id: 10
+    label: "pertigaan nur-pesantren"
+    pos: [107.5615461, -6.8709912]
+  - id: 11
+    label: "pertigaan sariwangi-gumil"
+    pos: [107.5644901, -6.8696148]
+  - id: 12
+    label: "pertigaan asri-selatan"
+    pos: [107.5697477, -6.8687629]
+  - id: 13
+    label: "pertigaan cihanjuang-lph"
+    pos: [107.5634297, -6.8632688]
+  - id: 14
+    label: "perempatan endog"
+    pos: [107.5717378, -6.8642937]
+  - id: 15
+    label: "pertigaan endog-gerlong"
+    pos: [107.5728181, -6.8647788]
+  - id: 16
+    label: "gerbang polban 2"
+    pos: [107.5745531, -6.8705712]
+  - id: 17
+    label: "pertigaan kec-sirnarasa"
+    pos: [107.556271, -6.8738732]
+  - id: 18
+    label: "pertigaan kec-pesantren"
+    pos: [107.5600696, -6.8761093]
+  - id: 19
+    label: "pertigaan cihanjuang-sari"
+    pos: [107.5649483, -6.8609884]
 
 edges:
-  - from: 0
+  - edge_id: "Garis 1"
+    from: 0
     to: 1
-    weight: 2.0
-    capacity: 10.0
-  - from: 0
+    from_label: "rumah mail"
+    to_label: "pertigaan gang awi"
+    distance_m: 895.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Sedang"
+    weight: 2.721194
+  - edge_id: "Garis 2"
+    from: 1
     to: 2
-    weight: 4.0
-    capacity: 10.0
-  - from: 1
-    to: 3
-    weight: 3.0
-    capacity: 8.0
-  - from: 2
-    to: 3
-    weight: 2.0
-    capacity: 8.0
-  - from: 1
-    to: 2
-    weight: 1.0
-    capacity: 5.0
-  - from: 3
+    from_label: "pertigaan gang awi"
+    to_label: "pertigaan pemkot-ciawitali"
+    distance_m: 295.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Sedang"
+    weight: 0.89693
+  - edge_id: "Garis 3"
+    from: 1
     to: 4
-    weight: 2.0
-    capacity: 15.0
+    from_label: "pertigaan gang awi"
+    to_label: "tembusan gang awi"
+    distance_m: 425.0
+    traffic: "Moderate"
+    road_type: "Gang"
+    road_condition: "Baik"
+    weight: 2.346921
+  - edge_id: "Garis 4"
+    from: 0
+    to: 3
+    from_label: "rumah mail"
+    to_label: "pertigaan nasional-cihanjuang"
+    distance_m: 1020.0
+    traffic: "Moderate"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 2.816305
+  - edge_id: "Garis 5"
+    from: 3
+    to: 4
+    from_label: "pertigaan nasional-cihanjuang"
+    to_label: "tembusan gang awi"
+    distance_m: 746.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 1.453954
+  - edge_id: "Garis 6"
+    from: 3
+    to: 5
+    from_label: "pertigaan nasional-cihanjuang"
+    to_label: "bunderan pemkot"
+    distance_m: 1140.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Baik"
+    weight: 3.33279
+  - edge_id: "Garis 7"
+    from: 4
+    to: 5
+    from_label: "tembusan gang awi"
+    to_label: "bunderan pemkot"
+    distance_m: 231.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 0.450219
+  - edge_id: "Garis 8"
+    from: 2
+    to: 5
+    from_label: "pertigaan pemkot-ciawitali"
+    to_label: "bunderan pemkot"
+    distance_m: 615.0
+    traffic: "Impassable"
+    road_type: "Impassable"
+    road_condition: "Impassable"
+    weight: 999999.0
+  - edge_id: "Garis 9"
+    from: 3
+    to: 6
+    from_label: "pertigaan nasional-cihanjuang"
+    to_label: "pertigaan cibabat-sentral"
+    distance_m: 565.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 1.101185
+  - edge_id: "Garis 10"
+    from: 6
+    to: 17
+    from_label: "pertigaan cibabat-sentral"
+    to_label: "pertigaan kec-sirnarasa"
+    distance_m: 1110.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Baik"
+    weight: 3.245085
+  - edge_id: "Garis 11"
+    from: 17
+    to: 5
+    from_label: "pertigaan kec-sirnarasa"
+    to_label: "bunderan pemkot"
+    distance_m: 200.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 0.3898
+  - edge_id: "Garis 12"
+    from: 6
+    to: 7
+    from_label: "pertigaan cibabat-sentral"
+    to_label: "pertigaan nasional-pesantren"
+    distance_m: 722.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 1.407178
+  - edge_id: "Garis 13"
+    from: 6
+    to: 8
+    from_label: "pertigaan cibabat-sentral"
+    to_label: "pertigaan sentral-pesantren"
+    distance_m: 940.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Baik"
+    weight: 2.74809
+  - edge_id: "Garis 14"
+    from: 7
+    to: 8
+    from_label: "pertigaan nasional-pesantren"
+    to_label: "pertigaan sentral-pesantren"
+    distance_m: 839.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Baik"
+    weight: 1.962253
+  - edge_id: "Garis 15"
+    from: 8
+    to: 12
+    from_label: "pertigaan sentral-pesantren"
+    to_label: "pertigaan asri-selatan"
+    distance_m: 2720.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Sedang"
+    weight: 10.337496
+  - edge_id: "Garis 16"
+    from: 8
+    to: 18
+    from_label: "pertigaan sentral-pesantren"
+    to_label: "pertigaan kec-pesantren"
+    distance_m: 596.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Baik"
+    weight: 1.393925
+  - edge_id: "Garis 17"
+    from: 18
+    to: 17
+    from_label: "pertigaan kec-pesantren"
+    to_label: "pertigaan kec-sirnarasa"
+    distance_m: 516.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 1.005684
+  - edge_id: "Garis 18"
+    from: 5
+    to: 9
+    from_label: "bunderan pemkot"
+    to_label: "pertigaan cihanjuang-nur"
+    distance_m: 631.0
+    traffic: "Moderate"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 1.742244
+  - edge_id: "Garis 19"
+    from: 18
+    to: 10
+    from_label: "pertigaan kec-pesantren"
+    to_label: "pertigaan nur-pesantren"
+    distance_m: 605.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Baik"
+    weight: 1.414974
+  - edge_id: "Garis 20"
+    from: 9
+    to: 10
+    from_label: "pertigaan cihanjuang-nur"
+    to_label: "pertigaan nur-pesantren"
+    distance_m: 356.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Sedang"
+    weight: 1.352996
+  - edge_id: "Garis 21"
+    from: 10
+    to: 11
+    from_label: "pertigaan nur-pesantren"
+    to_label: "pertigaan sariwangi-gumil"
+    distance_m: 459.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Sedang"
+    weight: 1.744452
+  - edge_id: "Garis 22"
+    from: 11
+    to: 16
+    from_label: "pertigaan sariwangi-gumil"
+    to_label: "gerbang polban 2"
+    distance_m: 2610.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Sedang"
+    weight: 6.612957
+  - edge_id: "Garis 23"
+    from: 11
+    to: 12
+    from_label: "pertigaan sariwangi-gumil"
+    to_label: "pertigaan asri-selatan"
+    distance_m: 806.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Sedang"
+    weight: 3.063243
+  - edge_id: "Garis 24"
+    from: 9
+    to: 13
+    from_label: "pertigaan cihanjuang-nur"
+    to_label: "pertigaan cihanjuang-lph"
+    distance_m: 858.0
+    traffic: "Moderate"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 2.36901
+  - edge_id: "Garis 25"
+    from: 13
+    to: 12
+    from_label: "pertigaan cihanjuang-lph"
+    to_label: "pertigaan asri-selatan"
+    distance_m: 1190.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Sedang"
+    weight: 4.522654
+  - edge_id: "Garis 26"
+    from: 13
+    to: 19
+    from_label: "pertigaan cihanjuang-lph"
+    to_label: "pertigaan cihanjuang-sari"
+    distance_m: 305.0
+    traffic: "Fast"
+    road_type: "Besar"
+    road_condition: "Baik"
+    weight: 0.594445
+  - edge_id: "Garis 27"
+    from: 19
+    to: 14
+    from_label: "pertigaan cihanjuang-sari"
+    to_label: "perempatan endog"
+    distance_m: 897.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Baik"
+    weight: 2.097904
+  - edge_id: "Garis 28"
+    from: 12
+    to: 14
+    from_label: "pertigaan asri-selatan"
+    to_label: "perempatan endog"
+    distance_m: 552.0
+    traffic: "Fast"
+    road_type: "Kecil"
+    road_condition: "Sedang"
+    weight: 2.097904
+  - edge_id: "Garis 29"
+    from: 12
+    to: 15
+    from_label: "pertigaan asri-selatan"
+    to_label: "pertigaan endog-gerlong"
+    distance_m: 611.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Sedang"
+    weight: 1.857709
+  - edge_id: "Garis 30"
+    from: 14
+    to: 15
+    from_label: "perempatan endog"
+    to_label: "pertigaan endog-gerlong"
+    distance_m: 134.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Baik"
+    weight: 0.313399
+  - edge_id: "Garis 31"
+    from: 15
+    to: 16
+    from_label: "pertigaan endog-gerlong"
+    to_label: "gerbang polban 2"
+    distance_m: 928.0
+    traffic: "Fast"
+    road_type: "Sedang"
+    road_condition: "Sedang"
+    weight: 2.821528
 
 execution_plan:
-  start_node: 0
-  goal_node: 4
+  start_node: 0          # rumah mail
+  goal_node: 16          # gerbang polban 2
+  algorithm: pathfinding
   events:
     - step: 1
       type: "DYNAMIC_EDGE_WEIGHT"
-      target_edge: [1, 3]
-      new_weight: 45.0
-      description: "Galian alat berat untuk Perbaikan Drainase membongkar Koridor Tengah (Edge 1 -> 3), bobot melintasi rute melonjak drastis!"
+      target_edge: [5, 9] # bunderan pemkot -> pertigaan cihanjuang-nur (Garis 18)
+      new_weight: 999999.0
+      description: "Galian gorong-gorong perbaikan drainase menutup ruas bunderan pemkot menuju pertigaan cihanjuang-nur (Garis 18)."
