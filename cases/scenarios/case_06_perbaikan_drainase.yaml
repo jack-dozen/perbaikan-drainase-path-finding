@@ -408,9 +408,4 @@ execution_plan:
   start_node: 0          # rumah mail
   goal_node: 16          # gerbang polban 2
   algorithm: pathfinding
-  events:
-    - step: 1
-      type: "DYNAMIC_EDGE_WEIGHT"
-      target_edge: [5, 9]
-      new_weight: 999999.0
-      description: "Galian gorong-gorong perbaikan drainase menutup ruas antara bunderan pemkot dan pertigaan cihanjuang-nur (Garis 18)."
+  events: []
