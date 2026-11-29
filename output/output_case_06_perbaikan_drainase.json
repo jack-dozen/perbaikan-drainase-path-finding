@@ -35,7 +35,7 @@
     },
     "algorithm": "LPAStar"
   },
-  "total_steps": 22,
+  "total_steps": 37,
   "initial_topology": {
     "nodes": [
       {
@@ -293,7 +293,7 @@
       {
         "from": 5,
         "to": 9,
-        "weight": 1.742244
+        "weight": 999999.0
       },
       {
         "from": 6,
@@ -348,7 +348,7 @@
       {
         "from": 9,
         "to": 5,
-        "weight": 1.742244
+        "weight": 999999.0
       },
       {
         "from": 9,
@@ -520,7 +520,8 @@
         "node": 0,
         "g": "inf",
         "rhs": 0.0
-      }
+      },
+      "action_narrative": "Menyiapkan pencarian dari rumah mail: g awal tak hingga menit dan rhs 0 menit."
     },
     {
       "step": 2,
@@ -529,7 +530,8 @@
         "node": 0,
         "g": "inf",
         "rhs": 0.0
-      }
+      },
+      "action_narrative": "Mengecek rumah mail: biaya g tak hingga menit dan rhs 0 menit."
     },
     {
       "step": 3,
@@ -538,7 +540,8 @@
         "node": 1,
         "g": "inf",
         "rhs": 2.721194
-      }
+      },
+      "action_narrative": "Mengecek pertigaan gang awi: biaya g tak hingga menit dan rhs 2,721194 menit."
     },
     {
       "step": 4,
@@ -547,7 +550,8 @@
         "node": 3,
         "g": "inf",
         "rhs": 2.816305
-      }
+      },
+      "action_narrative": "Mengecek pertigaan nasional-cihanjuang: biaya g tak hingga menit dan rhs 2,816305 menit."
     },
     {
       "step": 5,
@@ -556,7 +560,8 @@
         "node": 2,
         "g": "inf",
         "rhs": 3.618124
-      }
+      },
+      "action_narrative": "Mengecek pertigaan pemkot-ciawitali: biaya g tak hingga menit dan rhs 3,618124 menit."
     },
     {
       "step": 6,
@@ -565,7 +570,8 @@
         "node": 4,
         "g": "inf",
         "rhs": 4.270258999999999
-      }
+      },
+      "action_narrative": "Mengecek tembusan gang awi: biaya g tak hingga menit dan rhs 4,270259 menit."
     },
     {
       "step": 7,
@@ -574,7 +580,8 @@
         "node": 5,
         "g": "inf",
         "rhs": 4.720477999999999
-      }
+      },
+      "action_narrative": "Mengecek bunderan pemkot: biaya g tak hingga menit dan rhs 4,720478 menit."
     },
     {
       "step": 8,
@@ -583,7 +590,8 @@
         "node": 17,
         "g": "inf",
         "rhs": 5.110277999999999
-      }
+      },
+      "action_narrative": "Mengecek pertigaan kec-sirnarasa: biaya g tak hingga menit dan rhs 5,110278 menit."
     },
     {
       "step": 9,
@@ -592,7 +600,8 @@
         "node": 6,
         "g": "inf",
         "rhs": 3.91749
-      }
+      },
+      "action_narrative": "Mengecek pertigaan cibabat-sentral: biaya g tak hingga menit dan rhs 3,91749 menit."
     },
     {
       "step": 10,
@@ -601,7 +610,8 @@
         "node": 18,
         "g": "inf",
         "rhs": 6.115962
-      }
+      },
+      "action_narrative": "Mengecek pertigaan kec-pesantren: biaya g tak hingga menit dan rhs 6,115962 menit."
     },
     {
       "step": 11,
@@ -610,7 +620,8 @@
         "node": 9,
         "g": "inf",
         "rhs": 6.462721999999999
-      }
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-nur: biaya g tak hingga menit dan rhs 6,462722 menit."
     },
     {
       "step": 12,
@@ -619,7 +630,8 @@
         "node": 10,
         "g": "inf",
         "rhs": 7.530936
-      }
+      },
+      "action_narrative": "Mengecek pertigaan nur-pesantren: biaya g tak hingga menit dan rhs 7,530936 menit."
     },
     {
       "step": 13,
@@ -628,7 +640,8 @@
         "node": 8,
         "g": "inf",
         "rhs": 6.66558
-      }
+      },
+      "action_narrative": "Mengecek pertigaan sentral-pesantren: biaya g tak hingga menit dan rhs 6,66558 menit."
     },
     {
       "step": 14,
@@ -637,7 +650,8 @@
         "node": 7,
         "g": "inf",
         "rhs": 5.324668
-      }
+      },
+      "action_narrative": "Mengecek pertigaan nasional-pesantren: biaya g tak hingga menit dan rhs 5,324668 menit."
     },
     {
       "step": 15,
@@ -646,7 +660,8 @@
         "node": 11,
         "g": "inf",
         "rhs": 9.275388
-      }
+      },
+      "action_narrative": "Mengecek pertigaan sariwangi-gumil: biaya g tak hingga menit dan rhs 9,275388 menit."
     },
     {
       "step": 16,
@@ -655,7 +670,8 @@
         "node": 13,
         "g": "inf",
         "rhs": 8.831731999999999
-      }
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-lph: biaya g tak hingga menit dan rhs 8,831732 menit."
     },
     {
       "step": 17,
@@ -664,7 +680,8 @@
         "node": 19,
         "g": "inf",
         "rhs": 9.426177
-      }
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-sari: biaya g tak hingga menit dan rhs 9,426177 menit."
     },
     {
       "step": 18,
@@ -673,7 +690,8 @@
         "node": 14,
         "g": "inf",
         "rhs": 11.524080999999999
-      }
+      },
+      "action_narrative": "Mengecek perempatan endog: biaya g tak hingga menit dan rhs 11,524081 menit."
     },
     {
       "step": 19,
@@ -682,7 +700,8 @@
         "node": 15,
         "g": "inf",
         "rhs": 11.83748
-      }
+      },
+      "action_narrative": "Mengecek pertigaan endog-gerlong: biaya g tak hingga menit dan rhs 11,83748 menit."
     },
     {
       "step": 20,
@@ -691,7 +710,8 @@
         "node": 12,
         "g": "inf",
         "rhs": 12.338631
-      }
+      },
+      "action_narrative": "Mengecek pertigaan asri-selatan: biaya g tak hingga menit dan rhs 12,338631 menit."
     },
     {
       "step": 21,
@@ -700,7 +720,8 @@
         "node": 16,
         "g": "inf",
         "rhs": 14.659008
-      }
+      },
+      "action_narrative": "Mengecek gerbang polban 2: biaya g tak hingga menit dan rhs 14,659008 menit."
     },
     {
       "step": 22,
@@ -719,7 +740,171 @@
           16
         ],
         "total_cost": 14.659008
-      }
+      },
+      "action_narrative": "Rute terbaik ditemukan: rumah mail ke pertigaan nasional-cihanjuang ke tembusan gang awi ke bunderan pemkot ke pertigaan cihanjuang-nur ke pertigaan cihanjuang-lph ke pertigaan cihanjuang-sari ke perempatan endog ke pertigaan endog-gerlong ke gerbang polban 2, dengan total waktu 14,659008 menit."
+    },
+    {
+      "step": 23,
+      "event_type": "UPDATE_WEIGHT",
+      "mutations": {
+        "edge": [
+          5,
+          9
+        ],
+        "old_weight": 1.742244,
+        "new_weight": 999999.0
+      },
+      "action_narrative": "Bobot waktu ruas bunderan pemkot ke pertigaan cihanjuang-nur berubah dari 1,742244 menjadi 999999 menit."
+    },
+    {
+      "step": 24,
+      "event_type": "RECALCULATE",
+      "mutations": {
+        "affected_nodes": [
+          5,
+          9
+        ]
+      },
+      "action_narrative": "Menghitung ulang rute setelah perubahan pada ruas bunderan pemkot ke pertigaan cihanjuang-nur."
+    },
+    {
+      "step": 25,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 9,
+        "g": 6.462721999999999,
+        "rhs": 8.883932
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-nur: biaya g 6,462722 menit dan rhs 8,883932 menit."
+    },
+    {
+      "step": 26,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 13,
+        "g": 8.831731999999999,
+        "rhs": 10.020622
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-lph: biaya g 8,831732 menit dan rhs 10,020622 menit."
+    },
+    {
+      "step": 27,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 9,
+        "g": "inf",
+        "rhs": 8.883932
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-nur: biaya g tak hingga menit dan rhs 8,883932 menit."
+    },
+    {
+      "step": 28,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 19,
+        "g": 9.426177,
+        "rhs": 13.621984999999999
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-sari: biaya g 9,426177 menit dan rhs 13,621985 menit."
+    },
+    {
+      "step": 29,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 14,
+        "g": 11.524080999999999,
+        "rhs": 12.150879
+      },
+      "action_narrative": "Mengecek perempatan endog: biaya g 11,524081 menit dan rhs 12,150879 menit."
+    },
+    {
+      "step": 30,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 15,
+        "g": 11.83748,
+        "rhs": 14.19634
+      },
+      "action_narrative": "Mengecek pertigaan endog-gerlong: biaya g 11,83748 menit dan rhs 14,19634 menit."
+    },
+    {
+      "step": 31,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 13,
+        "g": "inf",
+        "rhs": 11.252942
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-lph: biaya g tak hingga menit dan rhs 11,252942 menit."
+    },
+    {
+      "step": 32,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 16,
+        "g": 14.659008,
+        "rhs": 15.888345
+      },
+      "action_narrative": "Mengecek gerbang polban 2: biaya g 14,659008 menit dan rhs 15,888345 menit."
+    },
+    {
+      "step": 33,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 19,
+        "g": "inf",
+        "rhs": 11.847387
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-sari: biaya g tak hingga menit dan rhs 11,847387 menit."
+    },
+    {
+      "step": 34,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 14,
+        "g": "inf",
+        "rhs": 13.945291
+      },
+      "action_narrative": "Mengecek perempatan endog: biaya g tak hingga menit dan rhs 13,945291 menit."
+    },
+    {
+      "step": 35,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 15,
+        "g": "inf",
+        "rhs": 14.19634
+      },
+      "action_narrative": "Mengecek pertigaan endog-gerlong: biaya g tak hingga menit dan rhs 14,19634 menit."
+    },
+    {
+      "step": 36,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 16,
+        "g": "inf",
+        "rhs": 15.888345
+      },
+      "action_narrative": "Mengecek gerbang polban 2: biaya g tak hingga menit dan rhs 15,888345 menit."
+    },
+    {
+      "step": 37,
+      "event_type": "PATH_FOUND",
+      "mutations": {
+        "path": [
+          0,
+          3,
+          4,
+          5,
+          17,
+          18,
+          10,
+          11,
+          16
+        ],
+        "total_cost": 15.888345
+      },
+      "action_narrative": "Rute terbaik ditemukan: rumah mail ke pertigaan nasional-cihanjuang ke tembusan gang awi ke bunderan pemkot ke pertigaan kec-sirnarasa ke pertigaan kec-pesantren ke pertigaan nur-pesantren ke pertigaan sariwangi-gumil ke gerbang polban 2, dengan total waktu 15,888345 menit."
     }
   ]
 }

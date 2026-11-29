@@ -35,7 +35,7 @@ class LPAStar(BaseGraphAlgorithm):
         if u == goal:
             return 0.0
 
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         pos_u = nx_graph.nodes[u].get("pos")
         pos_g = nx_graph.nodes[goal].get("pos")
 
@@ -99,7 +99,7 @@ class LPAStar(BaseGraphAlgorithm):
         self.U.clear()
         self.in_queue.clear()
 
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         for node in nx_graph.nodes():
             self.g[node] = float("inf")
             self.rhs[node] = float("inf")
@@ -117,13 +117,13 @@ class LPAStar(BaseGraphAlgorithm):
         )
 
     def _get_edge_cost(self, u: Any, v: Any) -> float:
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         if nx_graph.has_edge(u, v):
             return float(nx_graph[u][v].get("weight", float("inf")))
         return float("inf")
 
     def _update_vertex(self, u: Any) -> None:
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
 
         if u != self.start_node:
             # Cari biaya minimum dari semua predecessor (tetangga masuk ke u)
@@ -142,7 +142,7 @@ class LPAStar(BaseGraphAlgorithm):
             self._insert_or_update_queue(u, self._calculate_key(u))
 
     def _compute_shortest_path(self) -> None:
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
 
         while (
             self._top_key() < self._calculate_key(self.goal_node)
@@ -178,7 +178,7 @@ class LPAStar(BaseGraphAlgorithm):
         if total_cost == float("inf") or total_cost >= 999999.0:
             return [], float("inf")
 
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         path = [self.goal_node]
         curr = self.goal_node
         visited = {curr}
@@ -226,7 +226,7 @@ class LPAStar(BaseGraphAlgorithm):
     def handle_dynamic_event(self, event_data: Dict[str, Any]) -> Tuple[List[Any], float]:
         u, v = event_data["edge"]
         new_weight = float(event_data["new_weight"])
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
 
         # Pastikan start & goal tersinkronisasi jika dikirim lewat event_data
         if "start" in event_data and self.start_node is None:

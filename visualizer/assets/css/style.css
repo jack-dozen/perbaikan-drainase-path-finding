@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172033;
+  background: #f3f6fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  padding: 1.4rem 2rem 1rem;
+  color: #fff;
+  background: #15324b;
+}
+
+header h1,
+header p {
+  margin: 0;
+}
+
+header h1 {
+  margin: 0.25rem 0;
+}
+
+.eyebrow {
+  color: #a9d8ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.8fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel,
+.graph-panel {
+  border: 1px solid #dce4ed;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 3px 14px rgb(23 32 51 / 6%);
+}
+
+.graph-panel {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+#route-summary {
+  color: #17613c;
+  font-weight: 700;
+}
+
+#graph {
+  width: 100%;
+  height: min(72vh, 760px);
+  min-height: 480px;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.panel {
+  padding: 1rem;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+select,
+button {
+  width: 100%;
+  min-height: 2.5rem;
+  border: 1px solid #c8d3df;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+button {
+  border-color: #17613c;
+  background: #17613c;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.secondary {
+  border-color: #c8d3df;
+  background: #fff;
+  color: #172033;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+#status {
+  min-height: 1.2rem;
+  margin: 0.7rem 0 0;
+  color: #526174;
+  font-size: 0.88rem;
+}
+
+#narratives {
+  max-height: 32vh;
+  overflow: auto;
+  margin: 0;
+  padding-left: 1.7rem;
+}
+
+#narratives li {
+  padding: 0.3rem 0 0.55rem 0.2rem;
+  line-height: 1.4;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  #graph {
+    height: 65vh;
+    min-height: 420px;
+  }
+}

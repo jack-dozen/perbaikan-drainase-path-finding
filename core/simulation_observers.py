@@ -1,8 +1,10 @@
+import json
 from typing import Any, Dict
 
 from core.base_algorithm import BaseGraphAlgorithm
 from core.simulation_runner import RerouteResult, SimulationObserver, SimulationResult
 from core.visualizer import SimpleGraphVisualizer
+from tracer.semantic_narrative import add_action_narratives
 
 
 class ConsoleReportObserver(SimulationObserver):
@@ -59,4 +61,17 @@ class TraceExportObserver(SimulationObserver):
             filename,
             metadata={**result.metadata, "algorithm": result.algorithm_name},
         )
+
+        if result.metadata["case_id"] == "case_06_perbaikan_drainase":
+            with saved_path.open("r", encoding="utf-8") as trace_file:
+                trace_data = json.load(trace_file)
+
+            trace_data["raw_quantitative_trace"] = add_action_narratives(
+                trace_data["raw_quantitative_trace"],
+                trace_data["initial_topology"]["nodes"],
+            )
+
+            with saved_path.open("w", encoding="utf-8") as trace_file:
+                json.dump(trace_data, trace_file, indent=2, ensure_ascii=False)
+
         print(f"\n[SUCCESS] Quantitative Trace Log exported to: {saved_path}")
