@@ -14,9 +14,11 @@ class ScenarioLoader:
 
     def get_metadata(self) -> Dict[str, Any]:
         metadata = self.data.get("metadata")
-        if isinstance(metadata, dict):
-            return metadata
-        return {key: self.data[key] for key in self.METADATA_KEYS if key in self.data}
+        result = dict(metadata) if isinstance(metadata, dict) else {}
+        for key in self.METADATA_KEYS:
+            if key in self.data:
+                result[key] = self.data[key]
+        return result
 
     def build_graph_model(self) -> SpatialGraphModel:
         topology = self.data.get("topology", self.data)

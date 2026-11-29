@@ -1,51 +1,200 @@
 {
   "metadata": {
+    "avg_travel_time": {
+      "source": "Bandung TomTom Index (morning rush hour 07.00-08.00)",
+      "base_time_10km_sec": 1949.0,
+      "base_time_1km_sec": 194.9,
+      "base_pace_sec_per_meter": 0.1949,
+      "normal_speed_1km_minute": 1.198635
+    },
+    "multipliers": {
+      "traffic": {
+        "Fast": 0.6,
+        "Moderate": 0.85,
+        "Heavy": 1.25,
+        "Slow": 1.7,
+        "Impassable": 999999.0
+      },
+      "road_type": {
+        "Besar": 1.0,
+        "Sedang": 1.2,
+        "Kecil": 1.5,
+        "Gang": 2.0,
+        "Impassable": 999999.0
+      },
+      "road_condition": {
+        "Baik": 1.0,
+        "Sedang": 1.3,
+        "Buruk": 1.8,
+        "Impassable": 999999.0
+      }
+    },
     "case_id": "case_06_perbaikan_drainase",
-    "title": "Evakuasi Darurat: Pembongkaran Jalan Akibat Perbaikan Drainase",
-    "description": "Skenario evakuasi N=5 berbasis Pathfinding. Pembongkaran badan jalan untuk perbaikan drainase di Koridor Tengah (Edge 1 -> 3) meningkatkan bobot waktu tempuh secara drastis, memaksa evaluasi rute terpendek baru.",
-    "algorithm": "StaticDijkstra"
+    "title": "Perbaikan Drainase Kota Cimahi",
+    "description": "Optimasi rute tercepat pada jaringan jalan Kota Cimahi dengan bobot waktu tempuh dinamis (TomTom Index & multiplier kondisi jalan) akibat galian perbaikan drainase.",
+    "algorithm": "LPAStar"
   },
-  "total_steps": 16,
+  "total_steps": 39,
   "initial_topology": {
     "nodes": [
       {
         "id": 0,
-        "label": "Kompleks Ruko Sektor 1 (Start)",
+        "label": "rumah mail",
         "pos": [
-          0.0,
-          0.0
+          107.544495,
+          -6.8723526
         ]
       },
       {
         "id": 1,
-        "label": "Koridor Tengah Utama",
+        "label": "pertigaan gang awi",
         "pos": [
-          5.0,
-          3.0
+          107.5502228,
+          -6.8711984
         ]
       },
       {
         "id": 2,
-        "label": "Gang Pemukiman Selatan",
+        "label": "pertigaan pemkot-ciawitali",
         "pos": [
-          5.0,
-          -3.0
+          107.5516116,
+          -6.8689509
         ]
       },
       {
         "id": 3,
-        "label": "Persimpangan Pasang Bundaran",
+        "label": "pertigaan nasional-cihanjuang",
         "pos": [
-          10.0,
-          0.0
+          107.5493908,
+          -6.878086
         ]
       },
       {
         "id": 4,
-        "label": "Area Evakuasi Lapangan Sepak Bola (Goal)",
+        "label": "tembusan gang awi",
         "pos": [
-          15.0,
-          0.0
+          107.5530118,
+          -6.8724838
+        ]
+      },
+      {
+        "id": 5,
+        "label": "bunderan pemkot",
+        "pos": [
+          107.5549347,
+          -6.8728435
+        ]
+      },
+      {
+        "id": 6,
+        "label": "pertigaan cibabat-sentral",
+        "pos": [
+          107.5520386,
+          -6.8824397
+        ]
+      },
+      {
+        "id": 7,
+        "label": "pertigaan nasional-pesantren",
+        "pos": [
+          107.555457,
+          -6.8879766
+        ]
+      },
+      {
+        "id": 8,
+        "label": "pertigaan sentral-pesantren",
+        "pos": [
+          107.5582446,
+          -6.8810396
+        ]
+      },
+      {
+        "id": 9,
+        "label": "pertigaan cihanjuang-nur",
+        "pos": [
+          107.5587334,
+          -6.8693809
+        ]
+      },
+      {
+        "id": 10,
+        "label": "pertigaan nur-pesantren",
+        "pos": [
+          107.5615461,
+          -6.8709912
+        ]
+      },
+      {
+        "id": 11,
+        "label": "pertigaan sariwangi-gumil",
+        "pos": [
+          107.5644901,
+          -6.8696148
+        ]
+      },
+      {
+        "id": 12,
+        "label": "pertigaan asri-selatan",
+        "pos": [
+          107.5697477,
+          -6.8687629
+        ]
+      },
+      {
+        "id": 13,
+        "label": "pertigaan cihanjuang-lph",
+        "pos": [
+          107.5634297,
+          -6.8632688
+        ]
+      },
+      {
+        "id": 14,
+        "label": "perempatan endog",
+        "pos": [
+          107.5717378,
+          -6.8642937
+        ]
+      },
+      {
+        "id": 15,
+        "label": "pertigaan endog-gerlong",
+        "pos": [
+          107.5728181,
+          -6.8647788
+        ]
+      },
+      {
+        "id": 16,
+        "label": "gerbang polban 2",
+        "pos": [
+          107.5745531,
+          -6.8705712
+        ]
+      },
+      {
+        "id": 17,
+        "label": "pertigaan kec-sirnarasa",
+        "pos": [
+          107.556271,
+          -6.8738732
+        ]
+      },
+      {
+        "id": 18,
+        "label": "pertigaan kec-pesantren",
+        "pos": [
+          107.5600696,
+          -6.8761093
+        ]
+      },
+      {
+        "id": 19,
+        "label": "pertigaan cihanjuang-sari",
+        "pos": [
+          107.5649483,
+          -6.8609884
         ]
       }
     ],
@@ -53,548 +202,572 @@
       {
         "from": 0,
         "to": 1,
-        "weight": 2.0
+        "weight": 2.721194
       },
       {
         "from": 0,
-        "to": 2,
-        "weight": 4.0
-      },
-      {
-        "from": 1,
         "to": 3,
-        "weight": 45.0
+        "weight": 2.816305
       },
       {
         "from": 1,
         "to": 2,
-        "weight": 1.0
+        "weight": 0.89693
+      },
+      {
+        "from": 1,
+        "to": 4,
+        "weight": 2.346921
       },
       {
         "from": 2,
-        "to": 3,
-        "weight": 2.0
+        "to": 5,
+        "weight": 999999.0
       },
       {
         "from": 3,
         "to": 4,
-        "weight": 2.0
+        "weight": 1.453954
+      },
+      {
+        "from": 3,
+        "to": 5,
+        "weight": 3.33279
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "weight": 1.101185
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "weight": 0.450219
+      },
+      {
+        "from": 5,
+        "to": 9,
+        "weight": 999999.0
+      },
+      {
+        "from": 6,
+        "to": 17,
+        "weight": 3.245085
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "weight": 1.407178
+      },
+      {
+        "from": 6,
+        "to": 8,
+        "weight": 2.74809
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "weight": 1.962253
+      },
+      {
+        "from": 8,
+        "to": 12,
+        "weight": 10.337496
+      },
+      {
+        "from": 8,
+        "to": 18,
+        "weight": 1.393925
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "weight": 1.352996
+      },
+      {
+        "from": 9,
+        "to": 13,
+        "weight": 2.36901
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "weight": 1.744452
+      },
+      {
+        "from": 11,
+        "to": 16,
+        "weight": 6.612957
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "weight": 3.063243
+      },
+      {
+        "from": 12,
+        "to": 14,
+        "weight": 2.097904
+      },
+      {
+        "from": 12,
+        "to": 15,
+        "weight": 1.857709
+      },
+      {
+        "from": 13,
+        "to": 12,
+        "weight": 4.522654
+      },
+      {
+        "from": 13,
+        "to": 19,
+        "weight": 0.594445
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "weight": 0.313399
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "weight": 2.821528
+      },
+      {
+        "from": 17,
+        "to": 5,
+        "weight": 0.3898
+      },
+      {
+        "from": 18,
+        "to": 17,
+        "weight": 1.005684
+      },
+      {
+        "from": 18,
+        "to": 10,
+        "weight": 1.414974
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "weight": 2.097904
       }
     ]
   },
   "raw_quantitative_trace": [
     {
       "step": 1,
-      "event_type": "INITIALIZATION",
+      "event_type": "INITIALIZE",
       "mutations": {
-        "start_node": 0,
-        "distance_table": {
-          "0": 0,
-          "1": "inf",
-          "2": "inf",
-          "3": "inf",
-          "4": "inf"
-        },
-        "priority_queue": [
-          [
-            0,
-            0
-          ]
-        ]
-      }
+        "node": 0,
+        "g": "inf",
+        "rhs": 0.0
+      },
+      "action_narrative": "Menyiapkan pencarian dari rumah mail: g awal tak hingga menit dan rhs 0 menit."
     },
     {
       "step": 2,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 0,
-        "evaluated_edge": [
-          0,
-          1
-        ],
-        "edge_weight": 2.0,
-        "old_dist": "inf",
-        "new_dist": 2.0,
-        "priority_queue": [
-          [
-            2.0,
-            1
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": "inf",
-          "3": "inf",
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": null,
-          "3": null,
-          "4": null
-        }
-      }
+        "node": 0,
+        "g": "inf",
+        "rhs": 0.0
+      },
+      "action_narrative": "Mengecek rumah mail: biaya g tak hingga menit dan rhs 0 menit."
     },
     {
       "step": 3,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 0,
-        "evaluated_edge": [
-          0,
-          2
-        ],
-        "edge_weight": 4.0,
-        "old_dist": "inf",
-        "new_dist": 4.0,
-        "priority_queue": [
-          [
-            2.0,
-            1
-          ],
-          [
-            4.0,
-            2
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 4.0,
-          "3": "inf",
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 0,
-          "3": null,
-          "4": null
-        }
-      }
+        "node": 1,
+        "g": "inf",
+        "rhs": 2.721194
+      },
+      "action_narrative": "Mengecek pertigaan gang awi: biaya g tak hingga menit dan rhs 2,721194 menit."
     },
     {
       "step": 4,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 1,
-        "evaluated_edge": [
-          1,
-          3
-        ],
-        "edge_weight": 3.0,
-        "old_dist": "inf",
-        "new_dist": 5.0,
-        "priority_queue": [
-          [
-            4.0,
-            2
-          ],
-          [
-            5.0,
-            3
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 4.0,
-          "3": 5.0,
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 0,
-          "3": 1,
-          "4": null
-        }
-      }
+        "node": 3,
+        "g": "inf",
+        "rhs": 2.816305
+      },
+      "action_narrative": "Mengecek pertigaan nasional-cihanjuang: biaya g tak hingga menit dan rhs 2,816305 menit."
     },
     {
       "step": 5,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 1,
-        "evaluated_edge": [
-          1,
-          2
-        ],
-        "edge_weight": 1.0,
-        "old_dist": 4.0,
-        "new_dist": 3.0,
-        "priority_queue": [
-          [
-            3.0,
-            2
-          ],
-          [
-            5.0,
-            3
-          ],
-          [
-            4.0,
-            2
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 3.0,
-          "3": 5.0,
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 1,
-          "3": 1,
-          "4": null
-        }
-      }
+        "node": 2,
+        "g": "inf",
+        "rhs": 3.618124
+      },
+      "action_narrative": "Mengecek pertigaan pemkot-ciawitali: biaya g tak hingga menit dan rhs 3,618124 menit."
     },
     {
       "step": 6,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 3,
-        "evaluated_edge": [
-          3,
-          4
-        ],
-        "edge_weight": 2.0,
-        "old_dist": "inf",
-        "new_dist": 7.0,
-        "priority_queue": [
-          [
-            7.0,
-            4
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 3.0,
-          "3": 5.0,
-          "4": 7.0
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 1,
-          "3": 1,
-          "4": 3
-        }
-      }
+        "node": 4,
+        "g": "inf",
+        "rhs": 4.270258999999999
+      },
+      "action_narrative": "Mengecek tembusan gang awi: biaya g tak hingga menit dan rhs 4,270259 menit."
     },
     {
       "step": 7,
-      "event_type": "PATH_FOUND",
+      "event_type": "EVALUATE",
       "mutations": {
-        "target_node": 4,
-        "active_path": [
-          0,
-          1,
-          3,
-          4
-        ],
-        "total_cost": 7.0,
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 3.0,
-          "3": 5.0,
-          "4": 7.0
-        }
-      }
+        "node": 5,
+        "g": "inf",
+        "rhs": 4.720477999999999
+      },
+      "action_narrative": "Mengecek bunderan pemkot: biaya g tak hingga menit dan rhs 4,720478 menit."
     },
     {
       "step": 8,
-      "event_type": "UPDATE_WEIGHT_EVENT",
+      "event_type": "EVALUATE",
       "mutations": {
-        "target_edge": [
-          1,
-          3
-        ],
-        "old_weight": 3.0,
-        "new_weight": 45.0
-      }
+        "node": 6,
+        "g": "inf",
+        "rhs": 3.91749
+      },
+      "action_narrative": "Mengecek pertigaan cibabat-sentral: biaya g tak hingga menit dan rhs 3,91749 menit."
     },
     {
       "step": 9,
-      "event_type": "INITIALIZATION",
+      "event_type": "EVALUATE",
       "mutations": {
-        "start_node": 0,
-        "distance_table": {
-          "0": 0,
-          "1": "inf",
-          "2": "inf",
-          "3": "inf",
-          "4": "inf"
-        },
-        "priority_queue": [
-          [
-            0,
-            0
-          ]
-        ]
-      }
+        "node": 9,
+        "g": "inf",
+        "rhs": 6.462721999999999
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-nur: biaya g tak hingga menit dan rhs 6,462722 menit."
     },
     {
       "step": 10,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 0,
-        "evaluated_edge": [
-          0,
-          1
-        ],
-        "edge_weight": 2.0,
-        "old_dist": "inf",
-        "new_dist": 2.0,
-        "priority_queue": [
-          [
-            2.0,
-            1
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": "inf",
-          "3": "inf",
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": null,
-          "3": null,
-          "4": null
-        }
-      }
+        "node": 10,
+        "g": "inf",
+        "rhs": 7.8157179999999995
+      },
+      "action_narrative": "Mengecek pertigaan nur-pesantren: biaya g tak hingga menit dan rhs 7,815718 menit."
     },
     {
       "step": 11,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 0,
-        "evaluated_edge": [
-          0,
-          2
-        ],
-        "edge_weight": 4.0,
-        "old_dist": "inf",
-        "new_dist": 4.0,
-        "priority_queue": [
-          [
-            2.0,
-            1
-          ],
-          [
-            4.0,
-            2
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 4.0,
-          "3": "inf",
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 0,
-          "3": null,
-          "4": null
-        }
-      }
+        "node": 8,
+        "g": "inf",
+        "rhs": 6.66558
+      },
+      "action_narrative": "Mengecek pertigaan sentral-pesantren: biaya g tak hingga menit dan rhs 6,66558 menit."
     },
     {
       "step": 12,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 1,
-        "evaluated_edge": [
-          1,
-          3
-        ],
-        "edge_weight": 45.0,
-        "old_dist": "inf",
-        "new_dist": 47.0,
-        "priority_queue": [
-          [
-            4.0,
-            2
-          ],
-          [
-            47.0,
-            3
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 4.0,
-          "3": 47.0,
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 0,
-          "3": 1,
-          "4": null
-        }
-      }
+        "node": 7,
+        "g": "inf",
+        "rhs": 5.324668
+      },
+      "action_narrative": "Mengecek pertigaan nasional-pesantren: biaya g tak hingga menit dan rhs 5,324668 menit."
     },
     {
       "step": 13,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 1,
-        "evaluated_edge": [
-          1,
-          2
-        ],
-        "edge_weight": 1.0,
-        "old_dist": 4.0,
-        "new_dist": 3.0,
-        "priority_queue": [
-          [
-            3.0,
-            2
-          ],
-          [
-            47.0,
-            3
-          ],
-          [
-            4.0,
-            2
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 3.0,
-          "3": 47.0,
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 1,
-          "3": 1,
-          "4": null
-        }
-      }
+        "node": 17,
+        "g": "inf",
+        "rhs": 7.162575
+      },
+      "action_narrative": "Mengecek pertigaan kec-sirnarasa: biaya g tak hingga menit dan rhs 7,162575 menit."
     },
     {
       "step": 14,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 2,
-        "evaluated_edge": [
-          2,
-          3
-        ],
-        "edge_weight": 2.0,
-        "old_dist": 47.0,
-        "new_dist": 5.0,
-        "priority_queue": [
-          [
-            4.0,
-            2
-          ],
-          [
-            47.0,
-            3
-          ],
-          [
-            5.0,
-            3
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 3.0,
-          "3": 5.0,
-          "4": "inf"
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 1,
-          "3": 2,
-          "4": null
-        }
-      }
+        "node": 18,
+        "g": "inf",
+        "rhs": 8.059505
+      },
+      "action_narrative": "Mengecek pertigaan kec-pesantren: biaya g tak hingga menit dan rhs 8,059505 menit."
     },
     {
       "step": 15,
-      "event_type": "RELAX_EDGE",
+      "event_type": "EVALUATE",
       "mutations": {
-        "current_node": 3,
-        "evaluated_edge": [
-          3,
-          4
-        ],
-        "edge_weight": 2.0,
-        "old_dist": "inf",
-        "new_dist": 7.0,
-        "priority_queue": [
-          [
-            7.0,
-            4
-          ],
-          [
-            47.0,
-            3
-          ]
-        ],
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 3.0,
-          "3": 5.0,
-          "4": 7.0
-        },
-        "parent_table": {
-          "0": null,
-          "1": 0,
-          "2": 1,
-          "3": 2,
-          "4": 3
-        }
-      }
+        "node": 13,
+        "g": "inf",
+        "rhs": 8.831731999999999
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-lph: biaya g tak hingga menit dan rhs 8,831732 menit."
     },
     {
       "step": 16,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 11,
+        "g": "inf",
+        "rhs": 9.56017
+      },
+      "action_narrative": "Mengecek pertigaan sariwangi-gumil: biaya g tak hingga menit dan rhs 9,56017 menit."
+    },
+    {
+      "step": 17,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 19,
+        "g": "inf",
+        "rhs": 9.426177
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-sari: biaya g tak hingga menit dan rhs 9,426177 menit."
+    },
+    {
+      "step": 18,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 14,
+        "g": "inf",
+        "rhs": 11.524080999999999
+      },
+      "action_narrative": "Mengecek perempatan endog: biaya g tak hingga menit dan rhs 11,524081 menit."
+    },
+    {
+      "step": 19,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 15,
+        "g": "inf",
+        "rhs": 11.83748
+      },
+      "action_narrative": "Mengecek pertigaan endog-gerlong: biaya g tak hingga menit dan rhs 11,83748 menit."
+    },
+    {
+      "step": 20,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 12,
+        "g": "inf",
+        "rhs": 12.623413
+      },
+      "action_narrative": "Mengecek pertigaan asri-selatan: biaya g tak hingga menit dan rhs 12,623413 menit."
+    },
+    {
+      "step": 21,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 16,
+        "g": "inf",
+        "rhs": 14.659008
+      },
+      "action_narrative": "Mengecek gerbang polban 2: biaya g tak hingga menit dan rhs 14,659008 menit."
+    },
+    {
+      "step": 22,
       "event_type": "PATH_FOUND",
       "mutations": {
-        "target_node": 4,
-        "active_path": [
+        "path": [
           0,
-          1,
-          2,
           3,
-          4
+          4,
+          5,
+          9,
+          13,
+          19,
+          14,
+          15,
+          16
         ],
-        "total_cost": 7.0,
-        "distance_table": {
-          "0": 0,
-          "1": 2.0,
-          "2": 3.0,
-          "3": 5.0,
-          "4": 7.0
-        }
-      }
+        "total_cost": 14.659008
+      },
+      "action_narrative": "Rute terbaik ditemukan: rumah mail ke pertigaan nasional-cihanjuang ke tembusan gang awi ke bunderan pemkot ke pertigaan cihanjuang-nur ke pertigaan cihanjuang-lph ke pertigaan cihanjuang-sari ke perempatan endog ke pertigaan endog-gerlong ke gerbang polban 2, dengan total waktu 14,659008 menit."
+    },
+    {
+      "step": 23,
+      "event_type": "UPDATE_WEIGHT",
+      "mutations": {
+        "edge": [
+          5,
+          9
+        ],
+        "old_weight": 1.742244,
+        "new_weight": 999999.0
+      },
+      "action_narrative": "Bobot waktu ruas bunderan pemkot ke pertigaan cihanjuang-nur berubah dari 1,742244 menjadi 999999 menit."
+    },
+    {
+      "step": 24,
+      "event_type": "RECALCULATE",
+      "mutations": {
+        "affected_nodes": [
+          5,
+          9
+        ]
+      },
+      "action_narrative": "Menghitung ulang rute setelah perubahan pada ruas bunderan pemkot ke pertigaan cihanjuang-nur."
+    },
+    {
+      "step": 25,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 9,
+        "g": 6.462721999999999,
+        "rhs": 1000003.720478
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-nur: biaya g 6,462722 menit dan rhs 1000003,720478 menit."
+    },
+    {
+      "step": 26,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 10,
+        "g": 7.8157179999999995,
+        "rhs": 9.474478999999999
+      },
+      "action_narrative": "Mengecek pertigaan nur-pesantren: biaya g 7,815718 menit dan rhs 9,474479 menit."
+    },
+    {
+      "step": 27,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 13,
+        "g": 8.831731999999999,
+        "rhs": "inf"
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-lph: biaya g 8,831732 menit dan rhs tak hingga menit."
+    },
+    {
+      "step": 28,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 11,
+        "g": 9.56017,
+        "rhs": "inf"
+      },
+      "action_narrative": "Mengecek pertigaan sariwangi-gumil: biaya g 9,56017 menit dan rhs tak hingga menit."
+    },
+    {
+      "step": 29,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 10,
+        "g": "inf",
+        "rhs": 9.474478999999999
+      },
+      "action_narrative": "Mengecek pertigaan nur-pesantren: biaya g tak hingga menit dan rhs 9,474479 menit."
+    },
+    {
+      "step": 30,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 19,
+        "g": 9.426177,
+        "rhs": "inf"
+      },
+      "action_narrative": "Mengecek pertigaan cihanjuang-sari: biaya g 9,426177 menit dan rhs tak hingga menit."
+    },
+    {
+      "step": 31,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 14,
+        "g": 11.524080999999999,
+        "rhs": 14.721316999999999
+      },
+      "action_narrative": "Mengecek perempatan endog: biaya g 11,524081 menit dan rhs 14,721317 menit."
+    },
+    {
+      "step": 32,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 15,
+        "g": 11.83748,
+        "rhs": 14.481122
+      },
+      "action_narrative": "Mengecek pertigaan endog-gerlong: biaya g 11,83748 menit dan rhs 14,481122 menit."
+    },
+    {
+      "step": 33,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 11,
+        "g": "inf",
+        "rhs": 11.218930999999998
+      },
+      "action_narrative": "Mengecek pertigaan sariwangi-gumil: biaya g tak hingga menit dan rhs 11,218931 menit."
+    },
+    {
+      "step": 34,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 12,
+        "g": 12.623413,
+        "rhs": 14.282173999999998
+      },
+      "action_narrative": "Mengecek pertigaan asri-selatan: biaya g 12,623413 menit dan rhs 14,282174 menit."
+    },
+    {
+      "step": 35,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 16,
+        "g": 14.659008,
+        "rhs": 17.831888
+      },
+      "action_narrative": "Mengecek gerbang polban 2: biaya g 14,659008 menit dan rhs 17,831888 menit."
+    },
+    {
+      "step": 36,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 12,
+        "g": "inf",
+        "rhs": 14.282173999999998
+      },
+      "action_narrative": "Mengecek pertigaan asri-selatan: biaya g tak hingga menit dan rhs 14,282174 menit."
+    },
+    {
+      "step": 37,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 15,
+        "g": "inf",
+        "rhs": 16.139882999999998
+      },
+      "action_narrative": "Mengecek pertigaan endog-gerlong: biaya g tak hingga menit dan rhs 16,139883 menit."
+    },
+    {
+      "step": 38,
+      "event_type": "EVALUATE",
+      "mutations": {
+        "node": 16,
+        "g": "inf",
+        "rhs": 17.831888
+      },
+      "action_narrative": "Mengecek gerbang polban 2: biaya g tak hingga menit dan rhs 17,831888 menit."
+    },
+    {
+      "step": 39,
+      "event_type": "PATH_FOUND",
+      "mutations": {
+        "path": [
+          0,
+          3,
+          6,
+          8,
+          18,
+          10,
+          11,
+          16
+        ],
+        "total_cost": 17.831888
+      },
+      "action_narrative": "Rute terbaik ditemukan: rumah mail ke pertigaan nasional-cihanjuang ke pertigaan cibabat-sentral ke pertigaan sentral-pesantren ke pertigaan kec-pesantren ke pertigaan nur-pesantren ke pertigaan sariwangi-gumil ke gerbang polban 2, dengan total waktu 17,831888 menit."
     }
   ]
 }

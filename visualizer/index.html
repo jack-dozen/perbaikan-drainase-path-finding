@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rute Perbaikan Drainase - Case 06</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Pathfinding dinamis · Case 06</p>
+      <h1>Rute Perbaikan Drainase</h1>
+      <p id="case-description">Memuat skenario...</p>
+    </header>
+
+    <main>
+      <section class="graph-panel" aria-label="Graf jalan">
+        <div class="panel-heading">
+          <h2>Graf jalan</h2>
+          <span id="route-summary" aria-live="polite">Memuat graf...</span>
+        </div>
+        <div id="graph" role="img" aria-label="Graf jalan interaktif"></div>
+      </section>
+
+      <aside>
+        <section class="panel">
+          <h2>Ubah kondisi jalan</h2>
+          <label for="start-node">Titik awal</label>
+          <select id="start-node"></select>
+
+          <label for="goal-node">Titik tujuan</label>
+          <select id="goal-node"></select>
+
+          <label for="edge-select">Ruas jalan</label>
+          <select id="edge-select"></select>
+
+          <label for="traffic-select">Lalu lintas</label>
+          <select id="traffic-select"></select>
+
+          <label for="road-type-select">Jenis jalan</label>
+          <select id="road-type-select"></select>
+
+          <label for="road-condition-select">Kondisi jalan</label>
+          <select id="road-condition-select"></select>
+
+          <div class="button-row">
+            <button id="apply-change" type="button">Terapkan perubahan</button>
+            <button id="reset" class="secondary" type="button">Reset</button>
+          </div>
+          <p id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Narasi langkah</h2>
+          <ol id="narratives"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+    <script src="/assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 from pathlib import Path
 import pytest
 from cases.scenario_loader import ScenarioLoader
-from config.settings import DEFAULT_YAML_SCENARIO
+from config.settings import CASES_DIR, DEFAULT_YAML_SCENARIO
 from core.graph_model import SpatialGraphModel
 
 
@@ -24,6 +24,16 @@ def test_scenario_loader_structure():
     assert "goal_node" in plan
     assert "events" in plan
     assert isinstance(plan["events"], list)
+
+
+def test_scenario_loader_merges_nested_and_top_level_metadata():
+    loader = ScenarioLoader(CASES_DIR / "case_06_perbaikan_drainase.yaml")
+
+    metadata = loader.get_metadata()
+
+    assert metadata["case_id"] == "case_06_perbaikan_drainase"
+    assert metadata["title"] == "Perbaikan Drainase Kota Cimahi"
+    assert "multipliers" in metadata
 
 
 def test_build_graph_model_integrity():

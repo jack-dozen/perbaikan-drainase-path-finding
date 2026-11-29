@@ -34,7 +34,7 @@ class LPAStar(BaseGraphAlgorithm):
         if u == goal:
             return 0.0
 
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         pos_u = nx_graph.nodes[u].get("pos")
         pos_g = nx_graph.nodes[goal].get("pos")
 
@@ -98,7 +98,7 @@ class LPAStar(BaseGraphAlgorithm):
         self.U.clear()
         self.in_queue.clear()
 
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         for node in nx_graph.nodes():
             self.g[node] = float("inf")
             self.rhs[node] = float("inf")
@@ -107,20 +107,22 @@ class LPAStar(BaseGraphAlgorithm):
         self._insert_or_update_queue(start_node, self._calculate_key(start_node))
 
         self.log_step(
-            action="INITIALIZE",
-            node=start_node,
-            g=self.g[start_node],
-            rhs=self.rhs[start_node],
+            event_type="INITIALIZE",
+            state_mutations={
+                "node": start_node,
+                "g": self.g[start_node],
+                "rhs": self.rhs[start_node],
+            },
         )
 
     def _get_edge_cost(self, u: Any, v: Any) -> float:
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         if nx_graph.has_edge(u, v):
             return float(nx_graph[u][v].get("weight", float("inf")))
         return float("inf")
 
     def _update_vertex(self, u: Any) -> None:
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
 
         if u != self.start_node:
             # Cari biaya minimum dari semua predecessor (tetangga masuk ke u)
@@ -139,7 +141,7 @@ class LPAStar(BaseGraphAlgorithm):
             self._insert_or_update_queue(u, self._calculate_key(u))
 
     def _compute_shortest_path(self) -> None:
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
 
         while (
             self._top_key() < self._calculate_key(self.goal_node)
@@ -150,10 +152,12 @@ class LPAStar(BaseGraphAlgorithm):
                 break
 
             self.log_step(
-                action="EVALUATE",
-                node=u,
-                g=self.g[u],
-                rhs=self.rhs[u],
+                event_type="EVALUATE",
+                state_mutations={
+                    "node": u,
+                    "g": self.g[u],
+                    "rhs": self.rhs[u],
+                },
             )
 
             if self.g[u] > self.rhs[u]:
@@ -173,7 +177,7 @@ class LPAStar(BaseGraphAlgorithm):
         if total_cost == float("inf") or total_cost >= 999999.0:
             return [], float("inf")
 
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
         path = [self.goal_node]
         curr = self.goal_node
         visited = {curr}
@@ -210,16 +214,15 @@ class LPAStar(BaseGraphAlgorithm):
         path, cost = self._reconstruct_path()
 
         self.log_step(
-            action="PATH_FOUND",
-            path=path,
-            total_cost=cost,
+            event_type="PATH_FOUND",
+            state_mutations={"path": path, "total_cost": cost},
         )
         return path, cost
 
     def handle_dynamic_event(self, event_data: Dict[str, Any]) -> Tuple[List[Any], float]:
         u, v = event_data["edge"]
         new_weight = float(event_data["new_weight"])
-        nx_graph = self.graph_model.nx_graph
+        nx_graph = self.model.nx_graph
 
         # Pastikan start & goal tersinkronisasi jika dikirim lewat event_data
         if "start" in event_data and self.start_node is None:
@@ -234,10 +237,12 @@ class LPAStar(BaseGraphAlgorithm):
             nx_graph[u][v]["weight"] = new_weight
 
         self.log_step(
-            action="UPDATE_WEIGHT",
-            edge=[u, v],
-            old_weight=old_weight,
-            new_weight=new_weight,
+            event_type="UPDATE_WEIGHT",
+            state_mutations={
+                "edge": [u, v],
+                "old_weight": old_weight,
+                "new_weight": new_weight,
+            },
         )
 
         # LPA* HANYA memperbarui simpul tujuan sisi yang berubah (inkremental)
@@ -249,17 +254,16 @@ class LPAStar(BaseGraphAlgorithm):
             self._update_vertex(u)
 
         self.log_step(
-            action="RECALCULATE",
-            affected_nodes=[u, v],
+            event_type="RECALCULATE",
+            state_mutations={"affected_nodes": [u, v]},
         )
 
         self._compute_shortest_path()
         path, cost = self._reconstruct_path()
 
         self.log_step(
-            action="PATH_FOUND",
-            path=path,
-            total_cost=cost,
+            event_type="PATH_FOUND",
+            state_mutations={"path": path, "total_cost": cost},
         )
         return path, cost
 

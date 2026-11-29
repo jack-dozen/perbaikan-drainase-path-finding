@@ -273,3 +273,41 @@ def test_audit_sota_algorithm():
 4. Analisis Performa & Trade-off (python -m scripts.run_benchmark)
    -> Mencatat runtime (ms) dan total steps untuk laporan/TA
 ```
+
+---
+
+## Case 06 Web API
+
+Install dependencies and run the FastAPI server from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m uvicorn api.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/` for the interactive graph, or
+`http://127.0.0.1:8000/docs` for the API documentation.
+
+- `GET /api/graph` returns Case 06 nodes, roads, and condition multipliers.
+- `POST /api/route` accepts `start_node`, `goal_node`, and `road_changes`.
+  Each road change uses an `edge` pair and optional `traffic`, `road_type`,
+  or `road_condition` values from the scenario.
+
+Travel time is calculated in minutes using
+`distance_m * base_pace_sec_per_meter * traffic_multiplier * road_type_multiplier * road_condition_multiplier / 60`.
+Any `Impassable` condition uses the scenario's impassable weight.
+
+Example request:
+
+```json
+{
+  "start_node": 0,
+  "goal_node": 16,
+  "road_changes": [
+    {
+      "edge": [5, 9],
+      "traffic": "Impassable"
+    }
+  ]
+}
+```
